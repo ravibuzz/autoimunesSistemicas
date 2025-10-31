@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Imunologia Reumática</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* cinza claro de fundo */
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Estilos para os botões de opção */
+        .option-btn:not(:disabled):hover {
+            background-color: #f0f3f8; /* Um hover sutil */
+            border-color: #3b82f6; /* Borda azul no hover */
+        }
+        .option-btn:disabled {
+            opacity: 1;
+            cursor: not-allowed;
+        }
+        .option-btn.correct {
+            background-color: #dcfce7; /* verde claro */
+            border-color: #4ade80; /* verde */
+            color: #166534; /* verde escuro */
+            font-weight: 600;
+        }
+        .option-btn.incorrect {
+            background-color: #ffe4e6; /* vermelho claro */
+            border-color: #f77171; /* vermelho */
+            color: #9b1c1c; /* vermelho escuro */
+        }
+
+        /* Estilos para as caixas de comentário */
+        .comment-box {
+            border-left-width: 4px;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .comment-box-correct {
+            background-color: #f0fdf4; /* verde bem claro */
+            border-color: #4ade80; /* verde */
+            color: #15803d; /* verde escuro */
+        }
+        .comment-box-incorrect {
+            background-color: #fff1f2; /* vermelho bem claro */
+            border-color: #f43f5e; /* rosa/vermelho */
+            color: #be123c; /* vermelho escuro */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-8">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800">Quiz Interativo: Imunologia Reumática</h1>
+            <p class="text-xl text-gray-600 mt-2">Teste seu conhecimento (Nível Superior)</p>
+        </header>
+
+        <main id="quiz-container">
+            <!-- As questões serão injetadas aqui pelo JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12 mb-4">
+            <p class="text-gray-500">Quiz gerado com base no PDF fornecido.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Array contendo todas as questões, alternativas e comentários
+        const questions = [
+            // Tópico 1: Tolerância Imunológica e Autoimunidade
+            {
+                topic: "Tópico 1: Tolerância Imunológica e Autoimunidade",
+                question: "Um linfócito T autorreativo imaturo, durante seu processo de maturação no timo, reconhece um autoantígeno apresentado por uma célula epitelial medular tímica (mTEC) com afinidade intermediária (fraca). De acordo com os mecanismos de tolerância central descritos, qual é o destino mais provável desta célula?",
+                options: [
+                    { text: "Sofrer deleção clonal imediata por apoptose, garantindo a eliminação da autorreatividade.", isCorrect: false, comment: "Incorreto. A deleção clonal (apoptose) é o destino de linfócitos T que reconhecem autoantígenos com *alta* afinidade, não afinidade fraca ou intermediária." },
+                    { text: "Ser liberado para a periferia e imediatamente se tornar anérgico devido à ausência de coestímulo.", isCorrect: false, comment: "Incorreto. A anergia é um mecanismo de tolerância *periférica*, que ocorre nos órgãos linfoides secundários (como linfonodos) após o linfócito T maduro escapar do timo." },
+                    { text: "Diferenciar-se em um linfócito T regulador (Treg) e ser exportado para a periferia para suprimir respostas autoimunes.", isCorrect: true, comment: "Correto. O PDF afirma (Página 1) que 'linfócitos T que reconhecem antígenos próprios de forma fraca não são eliminados, mas se diferenciam em linfócitos T reguladores (Treg)'. Esta é a seleção positiva para Tregs." },
+                    { text: "Sofrer edição do receptor, alterando a especificidade do seu TCR para deixar de reconhecer o autoantígeno.", isCorrect: false, comment: "Incorreto. A edição do receptor é um mecanismo de tolerância central descrito para *linfócitos B* na medula óssea, onde o receptor (BCR) é modificado. Isso não ocorre com linfócitos T." }
+                ]
+            },
+            {
+                question: "Um linfócito T CD4+ maduro, porém virgem (naive), escapa da tolerância central e encontra seu autoantígeno específico apresentado por uma célula dendrítica tolerogênica em um linfonodo periférico, na ausência de um contexto inflamatório. Esta célula dendrítica expressa o antígeno via MHC-II, mas não expressa níveis adequados de moléculas coestimuladoras (CD80/CD86). Qual mecanismo de tolerância periférica será predominantemente induzido?",
+                options: [
+                    { text: "Anergia clonal, devido ao reconhecimento do antígeno (sinal 1) sem o sinal coestimulador (sinal 2).", isCorrect: true, comment: "Correto. O PDF descreve (Página 1): 'Na periferia, os linfócitos podem tornar-se anérgicos... se reconhecerem um antígeno na ausência de sinais coestimuladores'. A ausência de CD80/CD86 impede o sinal 2, levando à anergia." },
+                    { text: "Supressão ativa, mediada pela secreção de IL-35 e TGF-β pela própria célula T autorreativa.", isCorrect: false, comment: "Incorreto. A supressão ativa é mediada por linfócitos T reguladores (Tregs) que secretam essas citocinas (IL-10, TGF-β, IL-35), não pelo próprio linfócito T autorreativo que se torna anérgico." },
+                    { text: "Deleção clonal periférica, induzida pela ausência de citocinas de sobrevivência, como a IL-2.", isCorrect: false, comment: "Incorreto. Embora a deleção periférica seja um mecanismo de tolerância, a *anergia* é a consequência direta e clássica da falta do sinal coestimulador (sinal 2) durante a apresentação do antígeno (sinal 1)." },
+                    { text: "Edição do receptor, um mecanismo de emergência periférico para alterar a especificidade do TCR.", isCorrect: false, comment: "Incorreto. A edição do receptor, como mencionado na questão anterior, é um mecanismo central para linfócitos B, não ocorrendo em linfócitos T maduros na periferia." }
+                ]
+            },
+            {
+                question: "A falha na autotolerância é a base da autoimunidade. O PDF descreve que esta falha resulta da interação entre susceptibilidade genética e desencadeadores ambientais. Qual das seguintes associações representa corretamente a interação fisiopatológica central em uma doença autoimune específica, conforme o texto?",
+                options: [
+                    { text: "Na Febre Reumática, a infecção por *Streptococcus* do grupo A (fator ambiental) induz a produção de anticorpos contra a proteína M, que reagem cruzadamente com antígenos cardíacos (mimetismo molecular), caracterizando uma hipersensibilidade tipo III.", isCorrect: false, comment: "Incorreto. A fisiopatologia está quase correta, mas a Febre Reumática é o exemplo clássico de hipersensibilidade tipo *II* (anticorpos contra antígenos de superfície celular/teciduais), não tipo III (deposição de imunocomplexos)." },
+                    { text: "Na Artrite Reumatoide, o tabagismo (fator ambiental) induz a citrulinização de proteínas em indivíduos com HLA-DR (fator genético), levando à ativação de linfócitos T CD4+ (hipersensibilidade tipo IV) e produção de Anti-CCP.", isCorrect: true, comment: "Correto. Esta alternativa integra perfeitamente os conceitos do PDF (Página 11), que liga fatores ambientais (tabagismo) à modificação enzimática (citrulinização) em indivíduos com susceptibilidade genética (HLA-DR), resultando em uma resposta de hipersensibilidade tipo IV (mediada por T CD4+)." },
+                    { text: "No Lúpus Eritematoso Sistêmico (LES), a deficiência de C1q (fator genético) leva a uma maior produção de Interferon-alfa (IFN-alfa) por células dendríticas, que ativa linfócitos B e T, caracterizando uma hipersensibilidade tipo II.", isCorrect: false, comment: "Incorreto. A deficiência de C1q leva a um *defeito na remoção* de corpos apoptóticos e imunocomplexos. O LES é predominantemente uma hipersensibilidade tipo *III* (imunocomplexos), não tipo II." },
+                    { text: "Na gravidez (fator ambiental), o organismo materno desenvolve tolerância ao feto (antígenos paternos) através da indução de anergia em linfócitos B, mediada por células dendríticas tolerogênicas no microambiente uterino.", isCorrect: false, comment: "Incorreto. A tolerância na gravidez é um processo ativo e complexo, mediado principalmente por linfócitos T reguladores (Tregs) e citocinas, não sendo simplesmente uma anergia de células B." }
+                ]
+            },
+            {
+                question: "Paciente de 30 anos, diagnosticado com Lúpus Eritematoso Sistêmico (LES), apresenta um quadro de glomerulonefrite proliferativa difusa (Classe IV). A biópsia renal revela deposição granular de IgG e C3 nos glomérulos. Qual o tipo de reação de hipersensibilidade predominantemente responsável por esta lesão renal?",
+                options: [
+                    { text: "Hipersensibilidade Tipo I, mediada por IgE e mastócitos ativados pelos autoantígenos.", isCorrect: false, comment: "Incorreto. O Tipo I é a reação alérgica clássica (anafilaxia, asma), mediada por IgE. Não está relacionado à nefrite lúpica." },
+                    { text: "Hipersensibilidade Tipo II, onde autoanticorpos (anti-DNA) atacam diretamente antígenos intrínsecos da membrana basal glomerular.", isCorrect: false, comment: "Incorreto. O Tipo II envolve anticorpos contra antígenos *fixos* no tecido (ex: Síndrome de Goodpasture). No LES, os antígenos (DNA, nucleossomos) são circulantes e formam complexos que se depositam." },
+                    { text: "Hipersensibilidade Tipo III, caracterizada pela deposição de imunocomplexos circulantes (antígeno-anticorpo) na parede dos vasos glomerulares.", isCorrect: true, comment: "Correto. O PDF (Página 5) é explícito: a fisiopatogenia do LES é a 'Formação e deposição de complexos antígeno-anticorpo (imunocomplexos), hipersensibilidade tipo III'. A nefrite é a principal manifestação dessa deposição." },
+                    { text: "Hipersensibilidade Tipo IV, onde linfócitos T CD8+ citotóxicos infiltram o parênquima renal e destroem os podócitos.", isCorrect: false, comment: "Incorreto. O Tipo IV é uma reação mediada por células (ex: dermatite de contato, Artrite Reumatoide). A biópsia com deposição granular de IgG e C3 aponta para imunocomplexos (Tipo III)." }
+                ]
+            },
+            {
+                question: "Qual das seguintes afirmativas descreve corretamente a distinção fundamental entre os mecanismos fisiopatológicos predominantes do Lúpus Eritematoso Sistêmico (LES) e da Artrite Reumatoide (AR), conforme apresentado no material?",
+                options: [
+                    { text: "O LES é primariamente uma doença de hipersensibilidade tipo IV (mediada por células T), enquanto a AR é uma doença de hipersensibilidade tipo III (imunocomplexos).", isCorrect: false, comment: "Incorreto. Os tipos de hipersensibilidade estão invertidos. O LES é predominantemente Tipo III, e a AR é predominantemente Tipo IV." },
+                    { text: "O LES é impulsionado pela deposição de imunocomplexos (Tipo III) e ativação de TLRs por ácidos nucleicos (IFN-alfa), enquanto a AR é predominantemente impulsionada pela ativação de linfócitos T CD4+ autorreativos (Tipo IV) e citocinas como TNF-alfa e IL-6.", isCorrect: true, comment: "Correto. Esta alternativa resume perfeitamente a fisiopatologia de ambas, conforme o PDF: LES = Tipo III, IFN-alfa (Páginas 5-6); AR = Tipo IV, TNF-alfa, IL-6 (Página 11)." },
+                    { text: "A lesão tecidual no LES é causada por anticorpos contra receptores de superfície (Tipo II), enquanto na AR a lesão é causada por linfócitos B que secretam IgM (Fator Reumatoide).", isCorrect: false, comment: "Incorreto. O LES é Tipo III (imunocomplexos). Embora o Fator Reumatoide (IgM) esteja presente na AR, a lesão é primariamente mediada por células T (Tipo IV) e citocinas." },
+                    { text: "O LES é uma falha na tolerância central devido a defeitos no HLA-DR2/DR3, enquanto a AR é uma falha na tolerância periférica devido à redução de Tregs e ausência de anergia.", isCorrect: false, comment: "Incorreto. Esta é uma simplificação excessiva. Ambas as doenças envolvem falhas complexas nas tolerâncias central e periférica, e ambas têm forte associação com HLA (LES com DR2/DR3, AR com DR4/DR1)." }
+                ]
+            },
+            // Tópico 2: Febre Reumática (FR)
+            {
+                topic: "Tópico 2: Febre Reumática (FR)",
+                question: "Uma menina de 9 anos, residente em área de alta prevalência de febre reumática, é diagnosticada com um primeiro surto de FR. Ela apresenta cardite clínica (sopro de insuficiência mitral) e monoartrite do joelho. Sua ASLO está elevada (600 U Todd) e o PCR é de 5,0 mg/dL. Segundo os critérios de Jones modificados em 2015 para populações de moderado e alto risco, qual a pontuação e o diagnóstico?",
+                options: [
+                    { text: "Diagnóstico não confirmado. Pontuação: 1 maior (cardite) + 1 menor (PCR elevado). A monoartrite não pontua como critério maior.", isCorrect: false, comment: "Incorreto. Esta pontuação estaria correta para populações de *baixo risco*. Em populações de alto risco, a monoartrite *é* um critério maior." },
+                    { text: "Diagnóstico confirmado. Pontuação: 1 maior (cardite) + 2 menores (monoartralgia + PCR elevado), pois a monoartrite não é critério maior.", isCorrect: false, comment: "Incorreto. Em populações de alto risco, a *monoartrite* é critério maior. A *monoartralgia* (dor sem artrite) seria um critério menor." },
+                    { text: "Diagnóstico confirmado. Pontuação: 2 maiores (cardite + monoartrite), pois em populações de alto risco, monoartrite é considerada critério maior.", isCorrect: true, comment: "Correto. A Tabela 2 (Página 4) mostra que para 'Populações de moderado e alto risco', os critérios maiores incluem 'Cardite' e 'Monoartrite ou poliartrite'. Com 2 critérios maiores e evidência de infecção (ASLO), o diagnóstico é fechado." },
+                    { text: "Diagnóstico não confirmado. Pontuação: 1 maior (cardite) + 2 menores (ASLO elevada + PCR elevado). A ASLO não é um critério menor, é evidência de infecção prévia.", isCorrect: false, comment: "Incorreto. O erro aqui é contar a ASLO (evidência de infecção) como um critério menor de Jones. Os critérios (maiores/menores) e a evidência de infecção são componentes separados do diagnóstico." }
+                ]
+            },
+            {
+                question: "Paciente de 14 anos é diagnosticado com Febre Reumática (primeiro surto) apresentando cardite com insuficiência valvar mitral leve, que se resolveu completamente após 6 meses (confirmado por ecocardiograma). Qual é a recomendação correta para a profilaxia secundária com Penicilina G Benzatina intramuscular?",
+                options: [
+                    { text: "Até os 21 anos de idade ou por 5 anos após o último surto, o que for mais longo.", isCorrect: false, comment: "Incorreto. Esta recomendação é para pacientes com Febre Reumática *sem cardite*." },
+                    { text: "Até os 25 anos de idade ou por 10 anos após o último surto, o que for mais longo.", isCorrect: true, comment: "Correto. O PDF (Página 4) é claro: 'Cardite, insuficiência valvar leve ou resolvida: até os 25 anos ou 10 anos após o último surto.'" },
+                    { text: "Até os 40 anos de idade ou, em alguns casos, por toda a vida.", isCorrect: false, comment: "Incorreto. Esta recomendação é para pacientes com lesão valvar *moderada a grave* ou que realizaram cirurgia valvar." },
+                    { text: "Por 5 anos após o último surto, independentemente da idade, pois a lesão valvar foi resolvida.", isCorrect: false, comment: "Incorreto. A regra de 5 anos é para pacientes sem cardite, e a recomendação sempre considera o que for mais longo (idade ou tempo de profilaxia)." }
+                ]
+            },
+            {
+                question: "A fisiopatogenia da Febre Reumática é classicamente atribuída ao mimetismo molecular, uma reação de hipersensibilidade tipo II. Quais são os antígenos bacterianos (do *Streptococcus* do grupo A) e os antígenos do hospedeiro primariamente envolvidos nesta reação cruzada que leva à cardite?",
+                options: [
+                    { text: "Antígeno bacteriano: Carboidrato C; Antígeno do hospedeiro: Proteínas do sistema nervoso central.", isCorrect: false, comment: "Incorreto. O Carboidrato C é usado em testes rápidos (antígeno de Lancefield), mas não é o antígeno do mimetismo. O mimetismo com o SNC causa a Coreia, mas a Proteína M e o NAG são os antígenos bacterianos." },
+                    { text: "Antígeno bacteriano: Proteína M e N-acetil-beta-glicosamina (NAG); Antígenos do hospedeiro: Miosina cardíaca e laminina valvar.", isCorrect: true, comment: "Correto. O PDF (Página 3) cita 'proteína M e carboidrato N-acetil-beta-glicosamina/NAG' como os antígenos bacterianos que reagem cruzadamente com antígenos do hospedeiro no coração. A miosina e a laminina são os alvos teciduais clássicos." },
+                    { text: "Antígeno bacteriano: Antiestreptolisina O (ASLO); Antígeno do hospedeiro: Colágeno tipo IV das articulações.", isCorrect: false, comment: "Incorreto. ASLO é o *anticorpo* produzido pelo hospedeiro contra uma toxina (estreptolisina O), usado para diagnóstico. Não é o antígeno bacteriano que causa o mimetismo." },
+                    { text: "Antígeno bacteriano: Anti-Dnase B; Antígeno do hospedeiro: Proteoglicanos da membrana sinovial.", isCorrect: false, comment: "Incorreto. Anti-Dnase B também é um *anticorpo* usado para diagnóstico, não o antígeno bacteriano iniciador do mimetismo." }
+                ]
+            },
+            {
+                question: "Um paciente de 12 anos apresenta-se com artrite migratória de joelhos e tornozelos há 3 dias. Há 4 semanas, teve uma faringite não tratada. Ao exame, VHS = 70 mm/hora e PCR = 6,0 mg/dL. A cultura de orofaringe é negativa e o teste rápido para Strep A também é negativo. A ASLO é de 150 U Todd (Valor de referência < 200). Qual a interpretação correta e a próxima conduta?",
+                options: [
+                    { text: "O diagnóstico de FR é improvável, pois a ASLO está normal e a cultura é negativa, indicando que a faringite não foi estreptocócica.", isCorrect: false, comment: "Incorreto. A ASLO pode ser negativa em 20% dos casos de FR, ou o seu pico (que ocorre em 3-5 semanas) pode já ter passado, pois a infecção foi há 4 semanas. A cultura e o teste rápido são esperados serem negativos." },
+                    { text: "O diagnóstico de FR é provável. A ASLO pode não ter se elevado (ocorre em 20% dos casos) ou o pico já passou; a cultura e o teste rápido são negativos devido ao tempo decorrido da infecção.", isCorrect: false, comment: "Incorreto. Embora a interpretação esteja correta, a conduta não deve ser apenas presumir. Deve-se tentar confirmar a infecção prévia com outro teste." },
+                    { text: "Deve-se solicitar a Anti-Dnase B, pois ela se eleva mais tardiamente que a ASLO e pode confirmar a infecção estreptocócica prévia.", isCorrect: true, comment: "Correto. O PDF (Página 3) cita a ASLO e a Anti-Dnase B. A Anti-Dnase B tem um pico mais tardio (6-8 semanas) do que a ASLO. Portanto, é o teste de escolha quando a ASLO é negativa semanas após a infecção, para confirmar a infecção prévia." },
+                    { text: "A ASLO baixa descarta FR. A artrite migratória com provas inflamatórias elevadas sugere Artrite Idiopática Juvenil (AIJ) como diagnóstico principal.", isCorrect: false, comment: "Incorreto. A ASLO baixa ou normal *não descarta* Febre Reumática. AIJ é um diagnóstico diferencial, mas a FR deve ser investigada primeiro, dada a história de faringite prévia." }
+                ]
+            },
+            {
+                question: "A lesão cardíaca crônica na Febre Reumática difere significativamente da manifestação aguda. Qual das seguintes opções melhor descreve a evolução da valvopatia reumática?",
+                options: [
+                    { text: "A fase aguda cursa tipicamente com estenose mitral devido ao edema valvar, evoluindo cronicamente para insuficiência mitral por fibrose e retração das cúspides.", isCorrect: false, comment: "Incorreto. A ordem está invertida. A fase aguda causa *insuficiência* (pela inflamação e regurgitação), e a crônica causa *estenose* (pela fibrose)." },
+                    { text: "A fase aguda cursa com pericardite e derrame pericárdico como principal manifestação, evoluindo cronicamente para miocardiopatia dilatada.", isCorrect: false, comment: "Incorreto. O PDF (Página 3) afirma que miocardite e pericardite são *raras*. A manifestação principal é a endocardite (valvopatia)." },
+                    { text: "A fase aguda cursa com insuficiência valvar (sopro sistólico), geralmente mitral, e a fase crônica evolui com fibrose, fusão comissural e estenose.", isCorrect: true, comment: "Correto. O PDF (Página 3) descreve: 'Fase aguda: insuficiência valvar (sopro sistólico). [...] Fase crônica: estenose'. Cita também '1º mitral', confirmando a valva mais afetada." },
+                    { text: "A fase aguda cursa com insuficiência aórtica (sopro diastólico), e a fase crônica evolui para estenose aórtica, sendo a valva mitral raramente acometida.", isCorrect: false, comment: "Incorreto. A valva mitral é a *mais* comumente acometida ('1º mitral'), e a lesão aguda típica é a insuficiência mitral (sopro sistólico)." }
+                ]
+            },
+            // Tópico 3: Lúpus Eritematoso Sistêmico (LES)
+            {
+                topic: "Tópico 3: Lúpus Eritematoso Sistêmico (LES)",
+                question: "Uma mulher de 25 anos apresenta-se com rash malar, fotossensibilidade, artralgia e fadiga. Exames laboratoriais revelam FAN 1:320 (nuclear pontilhado grosso), Anti-dsDNA positivo (1:40), C3 e C4 consumidos. A fisiopatogenia do LES envolve um ciclo vicioso de ativação imune. Qual é a citocina-chave, mencionada no texto, que é produzida em excesso por células dendríticas plasmocitoides após ativação de TLR7/TLR9 por imunocomplexos contendo ácidos nucleicos?",
+                options: [
+                    { text: "Fator de Necrose Tumoral alfa (TNF-alfa).", isCorrect: false, comment: "Incorreto. O TNF-alfa é a citocina-chave na fisiopatologia da *Artrite Reumatoide*, sendo alvo de terapia biológica (Anti-TNF)." },
+                    { text: "Interleucina 6 (IL-6).", isCorrect: false, comment: "Incorreto. A IL-6 também é uma citocina central na *Artrite Reumatoide* e outras doenças inflamatórias, mas não a citocina-chave inicial do LES." },
+                    { text: "Interferon tipo I (IFN-alfa).", isCorrect: true, comment: "Correto. O PDF (Página 6) descreve que imunocomplexos ativam TLR7/TLR9, levando à 'Produção aumentada de interferon tipo I (IFN-alfa)'. O texto destaca: 'OBS.: IFN -> citocina chave'." },
+                    { text: "Fator estimulador de linfócitos B (BLYS/BAFF).", isCorrect: false, comment: "Incorreto. O BLYS/BAFF está aumentado no LES e estimula linfócitos B (sendo alvo do Belimumabe), mas o IFN-alfa é a citocina que impulsiona o ciclo vicioso inicial via TLRs." }
+                ]
+            },
+            {
+                question: "Paciente de 29 anos, com diagnóstico de LES, inicia quadro de psicose aguda refratária a antipsicóticos típicos. Não há outras causas aparentes. Qual autoanticorpo está mais especificamente associado a esta manifestação neuropsiquiátrica?",
+                options: [
+                    { text: "Anti-dsDNA.", isCorrect: false, comment: "Incorreto. O Anti-dsDNA está fortemente associado à atividade da doença e, principalmente, à *nefrite* lúpica." },
+                    { text: "Anti-Sm (Smith).", isCorrect: false, comment: "Incorreto. O Anti-Sm é o anticorpo mais *específico* para o diagnóstico de LES, mas não tem associação clínica específica com psicose." },
+                    { text: "Anti-P ribossomal.", isCorrect: true, comment: "Correto. O PDF (Página 6) é direto e específico: 'Anti P (10-40%): psicose.'" },
+                    { text: "Anticoagulante lúpico.", isCorrect: false, comment: "Incorreto. O anticoagulante lúpico é um anticorpo antifosfolípide, associado a fenômenos *tromboembólicos* (Síndrome Antifosfolípide), não a psicose." }
+                ]
+            },
+            {
+                question: "No acompanhamento ambulatorial de um paciente com LES e história de nefrite lúpica classe III, quais marcadores laboratoriais são mais fidedignos para monitorar a atividade da doença e predizer um 'flare' renal?",
+                options: [
+                    { text: "Títulos do Fator Antinuclear (FAN) e velocidade de hemossedimentação (VHS).", isCorrect: false, comment: "Incorreto. O FAN não é usado para seguimento; seus títulos não se correlacionam com a atividade da doença. O VHS é inespecífico e, segundo o PDF, geralmente não está aumentado no LES." },
+                    { text: "Níveis de Anti-Sm e presença de Fator Reumatoide (FR).", isCorrect: false, comment: "Incorreto. O Anti-Sm é um marcador diagnóstico e não flutua com a atividade da doença. O FR não é um marcador de LES." },
+                    { text: "Elevação dos títulos de Anti-dsDNA e redução dos níveis de complemento (C3 e C4).", isCorrect: true, comment: "Correto. O PDF (Página 6) afirma que o Anti-DNA é usado para 'seguimento (aumento -> maior atividade). Associado a nefrite.' A Página 8 cita 'Redução do complemento (C3, C4)' como achado laboratorial e marcador de atividade." },
+                    { text: "Níveis de Anti-Ro (SSA) e Anti-La (SSB) e aumento da Proteína C Reativa (PCR).", isCorrect: false, comment: "Incorreto. Anti-Ro/La estão associados a lúpus neonatal e Sjögren, não ao monitoramento de nefrite. O PDF (Página 8) nota que o PCR geralmente *não* está aumentado para avaliar atividade." }
+                ]
+            },
+            {
+                question: "Uma paciente com LES está grávida de 20 semanas. Ela é assintomática do ponto de vista lúpico, mas apresenta positividade para os anticorpos Anti-Ro (SSA) e Anti-La (SSB). Qual é o principal risco para o feto associado a estes anticorpos específicos?",
+                options: [
+                    { text: "Malformações do tubo neural.", isCorrect: false, comment: "Incorreto. Não há associação descrita entre Anti-Ro/La e defeitos do tubo neural. (A deficiência de folato está associada)." },
+                    { text: "Abortamento de repetição no primeiro trimestre.", isCorrect: false, comment: "Incorreto. O abortamento de repetição é a marca clássica dos anticorpos *antifosfolípides* (anticoagulante lúpico, anticardiolipina)." },
+                    { text: "Lúpus neonatal com bloqueio atrioventricular congênito (BAVT).", isCorrect: true, comment: "Correto. O PDF (Página 6) explica: 'Anti Ro e Anti La (passam pela placenta e causam deformação na formação do feixe atrioventricular -> marcapasso'. Este é o mecanismo do BAVT." },
+                    { text: "Restrição de crescimento intrauterino devido a vasculite placentária.", isCorrect: false, comment: "Incorreto. Embora a atividade do LES possa causar restrição de crescimento, o risco *específico* dos anticorpos Anti-Ro/La é o BAVT." }
+                ]
+            },
+            {
+                question: "Uma mulher de 24 anos é avaliada para diagnóstico de LES. Ela apresenta FAN ≥ 1:80. Nos últimos 6 meses, teve 3 episódios de febre (38.5°C) inexplicada, alopecia não cicatricial, úlceras orais, trombocitopenia (80.000/mm³) e proteinúria de 0,7 g/24h. De acordo com os critérios EULAR/ACR 2019, qual a pontuação e conduta?",
+                options: [
+                    { text: "Pontuação 10 (Febre 2 + Trombocitopenia 4 + Proteinúria 4). Classifica como LES.", isCorrect: true, comment: "Correto. A pontuação total é 12 (Febre 2 + Trombocitopenia 4 + Proteinúria 4 + Domínio Mucocutâneo 2). Esta alternativa apresenta uma soma parcial (10 pontos) que já é *suficiente* para classificar como LES (critério é ≥10). As outras alternativas contêm erros factuais." },
+                    { text: "Pontuação 12 (Febre 2 + Alopecia 2 + Úlceras orais 2 + Trombocitopenia 4 + Proteinúria 4). Classifica como LES.", isCorrect: false, comment: "Incorreto. A pontuação está errada. A regra dos critérios (Página 8) diz: 'Dentro de cada domínio, apenas o critério de maior escore é contado'. Alopecia (2) e Úlceras orais (2) estão no mesmo domínio (Mucocutâneo). Deve-se contar apenas 2 pontos, não 4 (2+2)." },
+                    { text: "Pontuação 12 (Febre 2 + Alopecia 2 + Trombocitopenia 4 + Nefrite Classe II ou V 8). Classifica como LES.", isCorrect: false, comment: "Incorreto. A pontuação de 8 pontos no domínio renal é para 'Nefrite lúpica classe II ou V', que exige biópsia. A paciente tem apenas 'Proteinúria > 0.5 g/24h', que vale 4 pontos." },
+                    { text: "Pontuação 8 (Alopecia 2 + Úlceras orais 2 + Trombocitopenia 4). Não classifica como LES, pois febre e proteinúria são inespecíficas.", isCorrect: false, comment: "Incorreto. Febre (Domínio Constitucional) e Proteinúria (Domínio Renal) *são* critérios específicos no EULAR/ACR 2019 e devem ser contados. A pontuação total é 12." }
+                ]
+            },
+            {
+                question: "Paciente com LES moderado, apresentando predominantemente manifestações cutâneas e articulares, está em uso de prednisona 5mg/dia. Qual medicação imunomoduladora é indicada para *todos* os pacientes com LES (salvo contraindicação) para controle da atividade de doença, redução de 'flares' e aumento da sobrevida?",
+                options: [
+                    { text: "Metotrexato.", isCorrect: false, comment: "Incorreto. O Metotrexato é uma opção para manifestações cutâneas e articulares refratárias (Página 10), mas não é indicado universalmente para *todos* os pacientes." },
+                    { text: "Micofenolato Mofetila.", isCorrect: false, comment: "Incorreto. O Micofenolato é um imunossupressor potente, usado primariamente na nefrite lúpica (Página 10), não sendo indicado para todos os pacientes." },
+                    { text: "Belimumabe (Anti-BLYS/BAFF).", isCorrect: false, comment: "Incorreto. O Belimumabe é um agente biológico usado em casos refratários (Página 10), não como terapia de base universal." },
+                    { text: "Hidroxicloroquina.", isCorrect: true, comment: "Correto. O PDF (Página 10) afirma que a Hidroxicloroquina é um 'imunomodulador, indicado para todos os pacientes, reduz atividade de doença, flares (pele, articulação, redução de flares).'" }
+                ]
+            },
+            // Tópico 4: Artrite Reumatoide (AR)
+            {
+                topic: "Tópico 4: Artrite Reumatoide (AR)",
+                question: "Mulher de 45 anos, tabagista (20 maços-ano), queixa-se de dor e edema simétrico em mãos e punhos há 4 meses, com rigidez matinal de 90 minutos. Ao exame, apresenta sinovite em 2ª e 3ª metacarpofalângicas (MCFs) e interfalângicas proximais (IFPs) bilateralmente, poupando as interfalângicas distais (IFDs). O Fator Reumatoide (FR) é positivo em baixo título (2x LSN). Qual exame laboratorial adicional oferece a maior especificidade diagnóstica e está diretamente relacionado à fisiopatologia induzida pelo tabagismo?",
+                options: [
+                    { text: "Anticorpo anti-DNA de dupla hélice (Anti-dsDNA).", isCorrect: false, comment: "Incorreto. O Anti-dsDNA é um marcador altamente específico para o *Lúpus Eritematoso Sistêmico* (LES), especialmente nefrite." },
+                    { text: "Anticorpo antipeptídeo citrulinado cíclico (Anti-CCP).", isCorrect: true, comment: "Correto. O Anti-CCP tem alta especificidade (90-98%) para AR (Página 14). Sua fisiopatologia está ligada à citrulinização de proteínas, um processo induzido por fatores ambientais como o tabagismo (Página 11)." },
+                    { text: "Níveis de complemento sérico (C3 e C4).", isCorrect: false, comment: "Incorreto. O complemento é consumido (baixo) no LES (Tipo III). Na AR (Tipo IV), os níveis de complemento são geralmente normais ou elevados (como reagente de fase aguda)." },
+                    { text: "Fator Antinuclear (FAN) padrão pontilhado.", isCorrect: false, comment: "Incorreto. O FAN pode estar positivo em 30-40% dos pacientes com AR (Página 14), mas tem baixa especificidade, estando presente em muitas outras doenças autoimunes e até em pessoas saudáveis." }
+                ]
+            },
+            {
+                question: "A fisiopatogenia da Artrite Reumatoide (AR) é multifatorial. O tabagismo é um fator ambiental fortemente associado. Qual o mecanismo pelo qual o tabagismo contribui para a quebra da tolerância na AR?",
+                options: [
+                    { text: "Induz a produção de Interferon tipo I (IFN-alfa) nos pulmões, ativando linfócitos B.", isCorrect: false, comment: "Incorreto. A produção de IFN-alfa (Interferon tipo I) é o mecanismo central do *Lúpus Eritematoso Sistêmico* (LES)." },
+                    { text: "Causa lesão endotelial direta, expondo antígenos crípticos e ativando a via do complemento.", isCorrect: false, comment: "Incorreto. Este é um mecanismo inflamatório genérico. O mecanismo específico do tabagismo na AR é a citrulinização." },
+                    { text: "Estimula a atividade da enzima PAD (peptidil arginina deiminase) no pulmão, levando à citrulinização de proteínas próprias.", isCorrect: true, comment: "Correto. O PDF (Páginas 11-12) mostra que o tabagismo leva à 'Modificação enzimática (p. ex., citrulinização)'. A enzima que realiza a citrulinização (conversão de arginina em citrulina) é a PAD." },
+                    { text: "Promove a infecção por microrganismos (como *Porphyromonas gingivalis*) que mimetizam antígenos sinoviais.", isCorrect: false, comment: "Incorreto. A *Porphyromonas gingivalis* (doença periodontal) é outro fator ambiental que também causa citrulinização, mas a alternativa erra ao falar em mimetismo molecular (que é da Febre Reumática)." }
+                ]
+            },
+            {
+                question: "A destruição articular na AR é mediada pela formação do *pannus* sinovial, um tecido inflamatório invasivo. A ativação de sinoviócitos e a produção de citocinas pró-inflamatórias são centrais nesse processo. Quais são as citocinas-chave, alvos de terapias biológicas, que perpetuam a inflamação e promovem a destruição óssea e cartilaginosa no *pannus*?",
+                options: [
+                    { text: "IL-10, TGF-β e IL-35.", isCorrect: false, comment: "Incorreto. Estas são citocinas *reguladoras* e anti-inflamatórias, secretadas por células como os Tregs para *suprimir* a inflamação." },
+                    { text: "IFN-alfa e BLYS/BAFF.", isCorrect: false, comment: "Incorreto. Estas são citocinas e fatores centrais na fisiopatologia do *Lúpus Eritematoso Sistêmico* (LES)." },
+                    { text: "TNF-alfa, IL-6 e IL-1.", isCorrect: true, comment: "Correto. O PDF (Página 11, OBS) é explícito: 'TNF-alfa, IL-6, IL-1 e IL-8 são chaves. Torna-se um pannus sinovial.' As terapias biológicas para AR têm como alvo direto o TNF-alfa e o receptor de IL-6." },
+                    { text: "IL-4, IL-5 e IL-13.", isCorrect: false, comment: "Incorreto. Estas são citocinas do perfil Th2, classicamente associadas a respostas alérgicas e a parasitas helmintos." }
+                ]
+            },
+            {
+                question: "Um paciente com diagnóstico recente de AR apresenta poliartrite de pequenas articulações, Anti-CCP positivo em alto título (5x LSN) e VHS = 50 mm/hora. De acordo com o fluxograma de tratamento apresentado no PDF, qual deve ser a primeira linha de tratamento medicamentoso específico (MMCD)?",
+                options: [
+                    { text: "Iniciar imediatamente um agente biológico Anti-TNF (ex: Adalimumabe).", isCorrect: false, comment: "Incorreto. Agentes biológicos (DMARDsb) são considerados 'Segunda linha' de tratamento, indicados após falha da primeira linha (Página 16)." },
+                    { text: "Iniciar um inibidor da JAK (ex: Tofacitinibe) via oral.", isCorrect: false, comment: "Incorreto. Inibidores da JAK (DMARDsae) também são 'Segunda linha' de tratamento, indicados após falha da primeira linha (Página 16)." },
+                    { text: "Iniciar corticoide em dose baixa (Prednisona 5mg/dia) como monoterapia de manutenção.", isCorrect: false, comment: "Incorreto. O PDF (Página 15) afirma que corticoides são usados em associação e por curto intervalo, não como monoterapia MMCD de manutenção." },
+                    { text: "Iniciar Metotrexato (MTX) ou outra DMARD sintética convencional (DMARDsc), ou uma combinação de DMARDsc.", isCorrect: true, comment: "Correto. O fluxograma (Página 16) mostra que a 'Primeira linha' (1º ESQUEMA) é 'MTX ou outro DMARDsa [sintético]' (DMARDsc)." }
+                ]
+            },
+            {
+                question: "Paciente com AR, em uso de Metotrexato 25mg/semana e Prednisona 5mg/dia há 6 meses, mantém atividade de doença moderada (DAS28 = 4.2), com 6 articulações edemaciadas e PCR elevado. Qual é a conduta terapêutica apropriada, considerando a falha na primeira linha (2º Esquema do PDF)?",
+                options: [
+                    { text: "Aumentar a dose do Metotrexato para 35mg/semana e do corticoide para 20mg/dia.", isCorrect: false, comment: "Incorreto. 25mg/semana é geralmente a dose máxima de MTX. Aumentar o corticoide para 20mg/dia não é uma estratégia de manutenção (MMCD) e traz altos riscos." },
+                    { text: "Trocar o Metotrexato por Leflunomida e manter a observação por mais 3 meses.", isCorrect: false, comment: "Incorreto. O paciente já está há 6 meses em falha. Trocar por outra DMARDsc (Leflunomida) seria o '2º ESQUEMA', que é considerado parte da 'Primeira Linha'. O paciente já falhou na primeira linha." },
+                    { text: "Manter o Metotrexato e associar um DMARD biológico (como um Anti-TNF) ou um inibidor da JAK.", isCorrect: true, comment: "Correto. O paciente falhou na 'Primeira linha' (esquemas 1 e 2). O fluxograma (Página 16) indica que o próximo passo é a 'Segunda linha', que consiste em 'Iniciar DMARDsb [biológico]' ou 'Iniciar DMARDsae [iJAK]', geralmente em associação ao MTX." },
+                    { text: "Suspender o Metotrexato e iniciar Hidroxicloroquina e Sulfassalazina (terapia tripla).", isCorrect: false, comment: "Incorreto. A terapia tripla (MTX + HCQ + SSZ) é uma opção de 'Combinação de DMARDsc' (Página 16, 2º ESQUEMA), ou seja, ainda na primeira linha. O paciente já falhou nesta etapa." }
+                ]
+            },
+            {
+                question: "Qual achado radiológico é considerado o mais precoce na Artrite Reumatoide, geralmente precedendo as lesões destrutivas mais avançadas?",
+                options: [
+                    { text: "Erosões ósseas marginais nas articulações MCF e IFP.", isCorrect: false, comment: "Incorreto. As erosões são o marco da doença, mas não o sinal mais precoce. Elas indicam que a destruição óssea já começou." },
+                    { text: "Redução simétrica do espaço articular.", isCorrect: false, comment: "Incorreto. A redução do espaço indica perda de cartilagem, que também é um sinal de dano estabelecido, posterior à inflamação inicial." },
+                    { text: "Osteopenia periarticular (justa-articular).", isCorrect: true, comment: "Correto. O PDF (Página 14) lista 'osteopenia periarticular' como um achado de Raio X. Ela é causada pela inflamação (hiperemia) local e é o primeiro sinal radiográfico visível." },
+                    { text: "Fusão dos ossos do carpo (anquilose).", isCorrect: false, comment: "Incorreto. A fusão óssea (anquilose) é um achado muito tardio, representando o estágio final da destruição articular." }
+                ]
+            }
+        ];
+
+        // Função para carregar e exibir as questões
+        function loadQuestions() {
+            const quizContainer = document.getElementById('quiz-container');
+            let currentTopic = "";
+
+            questions.forEach((q, index) => {
+                let topicHeader = "";
+                if (q.topic && q.topic !== currentTopic) {
+                    currentTopic = q.topic;
+                    topicHeader = `<h2 class="text-2xl font-bold text-blue-700 mb-4 mt-8 pt-4 border-t border-blue-200">${currentTopic}</h2>`;
+                }
+
+                // Card da questão
+                const questionCard = document.createElement('div');
+                questionCard.className = 'bg-white rounded-xl shadow-lg mb-8 p-6 transition-all duration-300';
+                questionCard.id = `question-${index}`;
+
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    // Usamos 'data-comment' para armazenar o comentário e 'data-correct' para a lógica
+                    optionsHtml += `
+                        <button 
+                            class="option-btn w-full text-left p-4 my-2 rounded-lg border-2 border-gray-300 transition-all duration-200 text-gray-700"
+                            data-correct="${opt.isCorrect}"
+                            data-comment="${opt.text}: ${opt.comment}"
+                            data-option-index="${optIndex}">
+                            <span class="font-semibold mr-2">${String.fromCharCode(65 + optIndex)}.</span> ${opt.text}
+                        </button>
+                    `;
+                });
+
+                questionCard.innerHTML = `
+                    ${topicHeader}
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Questão ${index + 1}</h3>
+                    <p class="text-gray-700 text-base mb-5">${q.question}</p>
+                    <div class="options-container">${optionsHtml}</div>
+                    <div class="comments-container mt-4" id="comments-${index}" style="display: none;"></div>
+                `;
+                
+                quizContainer.appendChild(questionCard);
+            });
+        }
+
+        // Função para configurar os eventos de clique
+        function setupEventListeners() {
+            const optionButtons = document.querySelectorAll('.option-btn');
+            
+            optionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const questionCard = button.closest('.bg-white');
+                    const optionsContainer = button.closest('.options-container');
+                    const allOptions = optionsContainer.querySelectorAll('.option-btn');
+                    const commentsContainer = questionCard.querySelector('.comments-container');
+                    const questionIndex = questionCard.id.split('-')[1];
+
+                    // Desabilitar todas as opções para esta questão
+                    allOptions.forEach(btn => {
+                        btn.disabled = true;
+                        
+                        const isCorrect = btn.getAttribute('data-correct') === 'true';
+                        
+                        if (isCorrect) {
+                            btn.classList.add('correct'); // Sempre mostra a correta
+                        } else if (btn === button) {
+                            btn.classList.add('incorrect'); // Marca a errada que foi clicada
+                        } else {
+                            btn.classList.add('opacity-60'); // Esmaece as outras erradas
+                        }
+
+                        // Preparar o comentário
+                        const commentText = btn.getAttribute('data-comment');
+                        const commentBox = document.createElement('div');
+                        const commentClass = isCorrect ? 'comment-box-correct' : 'comment-box-incorrect';
+                        commentBox.className = `comment-box ${commentClass}`;
+                        
+                        // Dividir o comentário em "Alternativa: Comentário"
+                        const [optionText, ...commentParts] = commentText.split(': ');
+                        const commentRest = commentParts.join(': ');
+
+                        commentBox.innerHTML = `<strong class="block">${optionText}</strong><p>${commentRest}</p>`;
+                        commentsContainer.appendChild(commentBox);
+                    });
+
+                    // Mostrar o container de comentários
+                    commentsContainer.style.display = 'block';
+                });
+            });
+        }
+
+        // Inicializar o quiz quando o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuestions();
+            setupEventListeners();
+        });
+    </script>
+
+</body>
+</html>
